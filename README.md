@@ -36,6 +36,42 @@ Code is MIT (see `LICENSE`). `data/README.md` explains the difference between pr
 | demand | Indonesia 2030 apparent use 24.5 Mt (scenario base, 22.5 low, 26.7 high). A scenario, not a fitted forecast | 4 years |
 | carbon | BF-BOF 2.34 t CO2 per t steel, scrap-EAF 0.69 t. China runs 10.6% of steel through EAF | 4 routes |
 
+## Results at a glance
+
+Figures are built by `figures/make_figures.py` from the committed tables only (style in `figures/style.py`: Springer Nature column widths, 7 pt Times, Okabe-Ito colours). Each figure is in `figures/png/` (600 dpi) and `figures/pdf/`. The script asserts the plotted values against the numbers reported above. Run `python figures/make_figures.py` from the repo root (needs `matplotlib`, `pandas`, `statsmodels`).
+
+![China and world crude steel production](figures/png/fig01_china_vs_world_production.png)
+
+**Fig. 1.** Crude steel production of China and the world, 2015-2025 (n = 11 years; `data/world_steel_production.csv`, WSIF 2026 vintage; 2025 China is a worldsteel estimate). China peaked at 1064.8 Mt in 2020 and made 960.8 Mt in 2025, 52.0% of the world. Reading: world output is flat since 2020 and China is the part that falls.
+
+![Four producers on a log axis](figures/png/fig02_producers_log.png)
+
+**Fig. 2.** Crude steel production of China, India, Japan and Indonesia, 2015-2025 (same table, log axis). Reading: India (164.9 Mt in 2025) grows while Japan (80.7 Mt) falls; Indonesia (19.0 Mt, 2025 estimate) is about one fiftieth of China.
+
+![China demand paths to 2030](figures/png/fig03_china_demand_forecast.png)
+
+**Fig. 3.** China apparent steel use 2018-2025 (n = 8; 2018-2020 from worldsteel SRO releases, 2021-2025 from WSIF 2026) and the three model paths to 2030 in `demand/outputs/total_forecasts.csv`, plus the worldsteel SRO (Oct 2026) anchor for 2026-2027. Reading: the paths span 650.6 Mt (Holt damped) to 810.2 Mt (log-linear) for 2030. The repo has no prediction interval for China, so the spread between models is the only uncertainty shown.
+
+![China backtest](figures/png/fig04_china_backtest.png)
+
+**Fig. 4.** Backtest, train 2018-2022, test 2023-2025 (n = 3 test years). The test paths are recomputed with the code of `demand/src/forecast.py` and match `demand/outputs/metrics.csv` (MAPE 9.0, 12.8, 20.5%). Reading: the flat naive forecast beats both trend models, so the 2030 paths in Fig. 3 are not validated.
+
+![Indonesia scenarios](figures/png/fig05_indonesia_scenarios.png)
+
+**Fig. 5.** Indonesia apparent use 2021-2024 (n = 4) and the low, base and high growth scenarios (3.5, 5.0, 6.5 %/yr from 18.3 Mt) to 2030: 22.5, 24.5 and 26.7 Mt. The SEAISI 2025 forecast (19.6 Mt) is shown for comparison. Reading: this is a scenario band, not a statistical interval.
+
+![CO2 by route](figures/png/fig06_co2_by_route.png)
+
+**Fig. 6.** CO2 per tonne of crude steel by route, worldsteel 2024 (scope 1+2+3; DRI-EAF values are estimates). Reading: scrap-EAF emits 0.69 t, 70% less than BF-BOF at 2.34 t.
+
+![China EAF share scenarios](figures/png/fig07_china_eaf_scenarios.png)
+
+**Fig. 7.** China route CO2 for 960.8 Mt of steel at different EAF shares (`carbon/data/scenarios.csv`). Reading: reaching the 20% EAF target saves 149 Mt CO2 against the 2025 mix. These are arithmetic scenarios from the intensities in Fig. 6 at constant output, not forecasts.
+
+![Recycled share](figures/png/fig08_recycled_share.png)
+
+**Fig. 8.** Recycled steel use as a share of crude steel, latest year per country in `carbon/data/recycled_share.csv` (BIR; 2023 or 2025 as labelled). Reading: China uses 23.6% recycled steel, the lowest of the seven economies shown (the table has no figure for India or Indonesia).
+
 ## How to run
 
 ```bash
